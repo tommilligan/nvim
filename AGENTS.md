@@ -16,7 +16,7 @@ or work email addresses. Refer to work context generically ("at work", "the work
 | `lua/config/options.lua` | Editor options (clipboard, 2-space indent, no wrap, no conceal, no animations). |
 | `lua/config/keymaps.lua` | User keymaps (currently empty). |
 | `lua/config/autocmds.lua` | User autocmds (Go line-length settings). |
-| `lua/plugins/*.lua` | User plugin specs. Each file returns a list of specs. `example.lua` holds the theme, snacks tweaks, Rust and TypeScript. `go.lua` holds Go. |
+| `lua/plugins/*.lua` | User plugin specs. Each file returns a list of specs. `example.lua` holds the theme, snacks tweaks, Rust and TypeScript. `go.lua` holds Go. `jsonnet.lua` holds Jsonnet. |
 | `lazyvim.json` | Extras enabled through `:LazyExtras` (currently none; extras are imported explicitly in `lazy.lua` instead). |
 | `lazy-lock.json` | Pinned plugin commits. Updated by `:Lazy sync` / `:Lazy update`; commit it separately from config changes. |
 | `stylua.toml` | Lua formatting: 2 spaces, 120 columns. |
@@ -62,13 +62,13 @@ Several specs can configure the same plugin. lazy.nvim applies their `opts` in s
   `tree-sitter-cli` (needed to compile treesitter parsers). It puts its `bin` **first** on
   PATH, so anything it installs hides system or mise binaries of the same name.
 - **Tools come from local installs, not Mason**, where the project pins them. TypeScript
-  uses the project's `tsc`. Go uses mise-managed binaries:
+  uses the project's `tsc`. Go and Jsonnet use mise-managed binaries:
   - LSP servers: set `mason = false` in the server's opts, so LazyVim starts the binary
     from PATH.
   - Formatters and linters added by extras: filter them out of Mason's `ensure_installed`
     with a function `opts` (see `lua/plugins/go.lua`).
-- **Personal Go tools** (gopls, dlv) are pinned in `~/.config/mise/config.toml` using the
-  `go:` backend. Repo-specific tools come from that repo's mise config, so nvim must be
+- **Personal Go-built tools** (gopls, dlv, jsonnet-language-server) are pinned in
+  `~/.config/mise/config.toml` using the `go:` backend. Repo-specific tools come from that repo's mise config, so nvim must be
   started from a shell inside the repo (zsh runs `mise activate`).
 - **Rust** uses `rustaceanvim` and `crates.nvim` directly, not the LazyVim extra.
   TypeScript uses `typescript-tools.nvim`.
