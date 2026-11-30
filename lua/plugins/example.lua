@@ -17,6 +17,9 @@ return {
     },
   },
 
+  -- Disable annoying auto-inserted closing brackets and quotes
+  { "nvim-mini/mini.pairs", enabled = false },
+
   -- Theme files for colorscheme.
   {
     "bluz71/vim-nightfly-colors",
